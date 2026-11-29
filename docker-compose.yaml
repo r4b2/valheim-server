@@ -1,0 +1,35 @@
+services:
+  valheim:
+    image: ghcr.io/community-valheim-tools/valheim-server
+    container_name: valheim-server
+    cap_add: [sys_nice]
+    stop_grace_period: 2m
+    ports:
+      - "2456-2457:2456-2457/udp"
+    volumes:
+      - ./data/config:/config          # worlds_local/<world> lives here
+      - ./data/server:/opt/valheim     # server install cache
+    environment:
+      SERVER_NAME: "${SERVER_NAME:-valheim}"
+      WORLD_NAME: "${WORLD_NAME:-roota}"
+      SERVER_PASS: "${SERVER_PASS:?set SERVER_PASS in .env}"
+      SERVER_PUBLIC: "false"
+      BACKUPS: "true"
+      # seed only applies when the world does not exist yet
+      SERVER_ARGS: "-seed BjtxIQZFsR -preset hard -modifier portals casual"
+    restart: unless-stopped
+
+  tracker:
+    build: https://github.com/yggdrion/valheim-tracker.git
+    container_name: valheim-tracker
+    depends_on: [valheim]
+    environment:
+      TRACKER_TOKEN: "${TRACKER_TOKEN:?set TRACKER_TOKEN in .env}"
+      WORLD_DIR: "/worlds/${WORLD_NAME:-roota}"
+      STALE_MINUTES: "${STALE_MINUTES:-10}"
+    volumes:
+      - ./data/config/worlds_local:/worlds:ro
+      - ./data/tracker-state:/app/state
+    ports:
+      - "8088:8080"
+    restart: unless-stopped

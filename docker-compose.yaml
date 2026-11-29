@@ -11,7 +11,7 @@ services:
       - ./data/server:/opt/valheim     # server install cache
     environment:
       SERVER_NAME: "${SERVER_NAME:-valheim}"
-      WORLD_NAME: "${WORLD_NAME:-roota}"
+      WORLD_NAME: "${WORLD_NAME:-Midgard}"
       SERVER_PASS: "${SERVER_PASS:?set SERVER_PASS in .env}"
       SERVER_PUBLIC: "false"
       BACKUPS: "true"
@@ -25,7 +25,7 @@ services:
     depends_on: [valheim]
     environment:
       TRACKER_TOKEN: "${TRACKER_TOKEN:?set TRACKER_TOKEN in .env}"
-      WORLD_DIR: "/worlds/${WORLD_NAME:-roota}"
+      WORLD_DIR: "/worlds/${WORLD_NAME:-Midgard}"
       STALE_MINUTES: "${STALE_MINUTES:-10}"
     volumes:
       - ./data/config/worlds_local:/worlds:ro

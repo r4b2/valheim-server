@@ -20,7 +20,7 @@ services:
     restart: unless-stopped
 
   tracker:
-    build: https://github.com/yggdrion/valheim-tracker.git
+    image: ghcr.io/yggdrion/valheim-tracker:latest
     container_name: valheim-tracker
     depends_on: [valheim]
     environment:

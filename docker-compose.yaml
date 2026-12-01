@@ -4,8 +4,7 @@ services:
     container_name: valheim-server
     cap_add: [sys_nice]
     stop_grace_period: 2m
-    ports:
-      - "2456-2457:2456-2457/udp"
+    network_mode: host                 # UDP 2456-2457 straight on host, no Docker NAT
     volumes:
       - ./data/config:/config          # worlds_local/<world> lives here
       - ./data/server:/opt/valheim     # server install cache
@@ -15,7 +14,7 @@ services:
       SERVER_PASS: "${SERVER_PASS:?set SERVER_PASS in .env}"
       SERVER_PUBLIC: "false"
       BACKUPS: "true"
-      SERVER_ARGS: "-preset hard -modifier portals casual"
+      SERVER_ARGS: "-preset hard -modifier portals casual -saveinterval 1800"
     restart: unless-stopped
 
   tracker:

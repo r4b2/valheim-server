@@ -18,7 +18,7 @@ services:
     restart: unless-stopped
 
   tracker:
-    image: ghcr.io/yggdrion/valheim-tracker:latest
+    image: ghcr.io/r4b2/valheim-tracker:latest
     container_name: valheim-tracker
     depends_on: [valheim]
     environment:
